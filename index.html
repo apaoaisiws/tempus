@@ -1,0 +1,3304 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+      }
+      img {
+        max-width: 100%;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+    <title>Tempus</title>
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap"
+    />
+    <style>
+      /* Layout: gallery wall — big serif display over a cool museum-grey ground, lapis + saffron like a frame label; the calendar is the hero object */
+      :root {
+        --bg: #eef0f4;
+        --surface: #ffffff;
+        --ink: #151829;
+        --muted: #5b6176;
+        --line: #d7dae4;
+        --lapis: #2a3d9e;
+        --lapis-soft: #e3e7f8;
+        --saffron: #d9951f;
+        --red: #c2362b;
+        --shadow: 0 30px 60px -30px rgba(21, 24, 41, 0.45);
+        --f-display: "Cormorant", "Times New Roman", Georgia, serif;
+        --f-body:
+          "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0f1120;
+          --surface: #181b2e;
+          --ink: #eceef6;
+          --muted: #9aa0b8;
+          --line: #2b2f48;
+          --lapis: #8c9cf2;
+          --lapis-soft: #22284a;
+          --saffron: #f0b44a;
+          --red: #ef6a5c;
+          --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0f1120;
+        --surface: #181b2e;
+        --ink: #eceef6;
+        --muted: #9aa0b8;
+        --line: #2b2f48;
+        --lapis: #8c9cf2;
+        --lapis-soft: #22284a;
+        --saffron: #f0b44a;
+        --red: #ef6a5c;
+        --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--f-body);
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        z-index: 10;
+        background: var(--bg);
+      }
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--f-display);
+        font-weight: 600;
+        line-height: 1.05;
+        text-wrap: balance;
+        margin: 0;
+      }
+      h2 {
+        font-size: clamp(2.2rem, 5vw, 3.6rem);
+      }
+      h3 {
+        font-size: 1.6rem;
+      }
+      p {
+        margin: 0;
+      }
+      .eyebrow {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--lapis);
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--saffron);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      /* header */
+      header {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 20;
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding-block: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .brand svg {
+        width: 38px;
+        height: 38px;
+        flex: none;
+      }
+      .brand b {
+        font-family: var(--f-display);
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+      nav {
+        display: flex;
+        gap: 4px;
+        margin-left: auto;
+        flex-wrap: wrap;
+      }
+      nav a {
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 99px;
+        color: var(--muted);
+        transition:
+          color 0.2s,
+          background 0.2s;
+      }
+      nav a:hover {
+        color: var(--ink);
+        background: var(--lapis-soft);
+      }
+      .lang {
+        display: flex;
+        position: relative;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 3px;
+        flex: none;
+      }
+      .lang button {
+        position: relative;
+        z-index: 1;
+        border: 0;
+        background: none;
+        padding: 5px 12px;
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        color: var(--muted);
+        transition: color 0.3s;
+      }
+      .lang button[aria-pressed="true"] {
+        color: #fff;
+      }
+      .lang .pill {
+        position: absolute;
+        top: 3px;
+        bottom: 3px;
+        left: 3px;
+        width: calc(50% - 3px);
+        border-radius: 99px;
+        background: var(--lapis);
+        transition: transform 0.45s cubic-bezier(0.7, -0.4, 0.3, 1.4);
+      }
+      :root[data-theme="dark"] .lang button[aria-pressed="true"] {
+        color: #0f1120;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .lang button[aria-pressed="true"] {
+          color: #0f1120;
+        }
+      }
+      .lang[data-l="kz"] .pill {
+        transform: translateX(100%);
+      }
+      @media (max-width: 820px) {
+        nav {
+          display: none;
+        }
+        .lang {
+          margin-left: auto;
+        }
+      }
+
+      /* text swap animation on language change */
+      .swap {
+        animation: swap 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      @keyframes swap {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+          filter: blur(4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      }
+
+      /* hero */
+      .hero {
+        padding-block: 56px 72px;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(3rem, 7.4vw, 6.2rem);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--lapis);
+      }
+      .hero .lead {
+        font-size: 1.12rem;
+        color: var(--muted);
+        max-width: 34rem;
+        margin-top: 22px;
+      }
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px 28px;
+        margin-top: 32px;
+      }
+      .price {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .price b {
+        font-family: var(--f-display);
+        font-size: 3rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .price span {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .btns {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 99px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1.5px solid var(--ink);
+        transition:
+          transform 0.25s,
+          background 0.25s,
+          color 0.25s;
+        cursor: pointer;
+        background: none;
+      }
+      .btn.primary {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .btn.primary:hover {
+        background: var(--lapis);
+        border-color: var(--lapis);
+      }
+      .in {
+        animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(26px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .d1 {
+        animation-delay: 0.08s;
+      }
+      .d2 {
+        animation-delay: 0.18s;
+      }
+      .d3 {
+        animation-delay: 0.3s;
+      }
+      .d4 {
+        animation-delay: 0.42s;
+      }
+      .d5 {
+        animation-delay: 0.55s;
+      }
+      @media (max-width: 900px) {
+        .hero .wrap {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-block: 32px 48px;
+        }
+      }
+
+      /* desk calendar object */
+      .stage {
+        perspective: 1400px;
+        display: grid;
+        place-items: center;
+        padding-block: 10px 30px;
+      }
+      .desk {
+        position: relative;
+        width: min(100%, 520px);
+        transform-style: preserve-3d;
+        transform: rotateX(var(--rx, 8deg)) rotateY(var(--ry, -10deg));
+        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .desk::after {
+        content: "";
+        position: absolute;
+        left: 6%;
+        right: 6%;
+        bottom: -26px;
+        height: 30px;
+        background: radial-gradient(
+          closest-side,
+          rgba(0, 0, 0, 0.28),
+          transparent
+        );
+        filter: blur(6px);
+        z-index: -1;
+      }
+      .rings {
+        position: absolute;
+        top: -9px;
+        left: 7%;
+        right: 7%;
+        height: 18px;
+        z-index: 3;
+        background: radial-gradient(
+            circle at 50% 50%,
+            transparent 4px,
+            var(--muted) 4.5px,
+            var(--muted) 6px,
+            transparent 6.5px
+          )
+          0 0/22px 18px repeat-x;
+      }
+      .page {
+        position: relative;
+        background: var(--surface);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        display: grid;
+        grid-template-columns: 40% 1fr;
+        overflow: hidden;
+        aspect-ratio: 21/15;
+        transform-origin: 50% 0;
+        backface-visibility: hidden;
+        border: 1px solid var(--line);
+      }
+      .art {
+        position: relative;
+        background: #222;
+        overflow: hidden;
+      }
+      .art canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .art .cap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 22px 10px 8px;
+        background: linear-gradient(transparent, rgba(10, 10, 20, 0.78));
+        color: #fff;
+        font-size: 0.62rem;
+        line-height: 1.3;
+      }
+      .art .cap b {
+        display: block;
+        font-family: var(--f-display);
+        font-size: 0.95rem;
+        font-style: italic;
+        font-weight: 600;
+      }
+      .grid-side {
+        padding: 6% 6% 5%;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .mhead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .mname {
+        font-family: var(--f-display);
+        font-size: clamp(1.3rem, 4vw, 2.2rem);
+        font-weight: 700;
+        line-height: 1;
+      }
+      .myear {
+        font-weight: 800;
+        color: var(--saffron);
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+      }
+      .days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 2px;
+        margin-top: auto;
+        font-size: clamp(0.55rem, 1.6vw, 0.82rem);
+        text-align: center;
+      }
+      .days .wd {
+        font-weight: 800;
+        color: var(--muted);
+        font-size: 0.85em;
+        padding-bottom: 2px;
+        letter-spacing: 0.04em;
+      }
+      .days span {
+        padding: 3px 0;
+        border-radius: 4px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+      .days .we {
+        color: var(--red);
+      }
+      .days .hol {
+        background: var(--red);
+        color: #fff;
+      }
+      .days .wd.we {
+        color: var(--red);
+      }
+      .mini-foot {
+        font-size: 0.55rem;
+        color: var(--muted);
+        margin-top: 6px;
+        letter-spacing: 0.05em;
+      }
+
+      /* sections */
+      section {
+        padding-block: 88px;
+      }
+      .sec-head {
+        display: grid;
+        gap: 14px;
+        max-width: 46rem;
+        margin-bottom: 44px;
+      }
+      .sec-head p {
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .reveal.pre {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      .reveal {
+        transition:
+          opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      /* idea */
+      .idea {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 56px;
+        align-items: start;
+      }
+      .idea .big {
+        font-family: var(--f-display);
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        line-height: 1.3;
+        font-weight: 500;
+      }
+      .feats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 24px;
+      }
+      .feat {
+        display: grid;
+        gap: 6px;
+        padding-top: 16px;
+        border-top: 2px solid var(--ink);
+      }
+      .feat h3 {
+        font-size: 1.35rem;
+      }
+      .feat p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .specs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 32px;
+      }
+      .specs span {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 99px;
+        padding: 6px 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      @media (max-width: 860px) {
+        .idea {
+          grid-template-columns: 1fr;
+        }
+        .feats {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* prototype */
+      #proto {
+        background: var(--surface);
+        border-block: 1px solid var(--line);
+      }
+      .proto {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .proto .stage {
+        padding-block: 30px 40px;
+      }
+      .proto .desk {
+        width: 100%;
+        max-width: 640px;
+      }
+      .ctrl {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 8px;
+        justify-content: center;
+      }
+      .ctrl button.arr {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1.5px solid var(--ink);
+        background: var(--bg);
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition:
+          background 0.2s,
+          color 0.2s,
+          transform 0.2s;
+      }
+      .ctrl button.arr:hover {
+        background: var(--ink);
+        color: var(--bg);
+        transform: scale(1.06);
+      }
+      .ctrl .count {
+        min-width: 5ch;
+        text-align: center;
+        font-weight: 800;
+      }
+      .strip {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 4px;
+        margin-top: 22px;
+      }
+      .strip button {
+        aspect-ratio: 3/4;
+        border: 0;
+        padding: 0;
+        border-radius: 4px;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+        opacity: 0.55;
+        transition:
+          opacity 0.25s,
+          transform 0.25s;
+        background: #333;
+      }
+      .strip button canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .strip button:hover {
+        opacity: 0.9;
+        transform: translateY(-3px);
+      }
+      .strip button[aria-current="true"] {
+        opacity: 1;
+        outline: 2px solid var(--saffron);
+        outline-offset: 2px;
+      }
+      .story {
+        display: grid;
+        gap: 14px;
+      }
+      .story .artist {
+        font-weight: 800;
+        color: var(--lapis);
+        letter-spacing: 0.04em;
+      }
+      .story h3 {
+        font-size: clamp(2rem, 3.5vw, 2.8rem);
+        font-style: italic;
+      }
+      .story .note {
+        color: var(--muted);
+      }
+      .legend {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        vertical-align: -1px;
+        margin-right: 6px;
+      }
+      .small {
+        font-size: 0.82rem;
+        color: var(--muted);
+        border-left: 2px solid var(--saffron);
+        padding-left: 12px;
+      }
+      @media (max-width: 900px) {
+        .proto {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* gallery */
+      .gal {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px 20px;
+      }
+      .card {
+        display: grid;
+        gap: 10px;
+        cursor: pointer;
+        text-align: left;
+        background: none;
+        border: 0;
+        padding: 0;
+      }
+      .card .frame {
+        aspect-ratio: 3/4;
+        border-radius: 6px;
+        overflow: hidden;
+        position: relative;
+        background: #333;
+        box-shadow: 0 16px 30px -20px rgba(0, 0, 0, 0.6);
+        transition:
+          transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+          box-shadow 0.5s;
+      }
+      .card canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .card:hover .frame {
+        transform: translateY(-6px) rotate(-1deg);
+        box-shadow: 0 26px 40px -20px rgba(0, 0, 0, 0.6);
+      }
+      .card:hover canvas {
+        transform: scale(1.07);
+      }
+      .card .m {
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--saffron);
+      }
+      .card .t {
+        font-family: var(--f-display);
+        font-size: 1.25rem;
+        font-style: italic;
+        font-weight: 600;
+        line-height: 1.15;
+      }
+      .card .a {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      @media (max-width: 900px) {
+        .gal {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 620px) {
+        .gal {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 22px 14px;
+        }
+      }
+
+      /* plan */
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 56px;
+      }
+      .kpi {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .kpi b {
+        display: block;
+        font-family: var(--f-display);
+        font-size: 2.4rem;
+        line-height: 1;
+        font-weight: 700;
+      }
+      .kpi span {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .kpi.hl {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      .kpi.hl span {
+        color: inherit;
+        opacity: 0.7;
+      }
+      @media (max-width: 760px) {
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .plan-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px 48px;
+      }
+      .plan-grid > div {
+        min-width: 0;
+      }
+      .plan-grid h3 {
+        margin-bottom: 16px;
+      }
+      @media (max-width: 860px) {
+        .plan-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .list {
+        display: grid;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .list li {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        align-items: baseline;
+      }
+      .list li small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .list li.tot {
+        font-weight: 800;
+        border-bottom: 2px solid var(--ink);
+      }
+      .aud {
+        display: grid;
+        gap: 12px;
+      }
+      .aud div {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+      .aud .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-top: 7px;
+      }
+
+      .stack {
+        display: flex;
+        height: 46px;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .stack div {
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 800;
+        transform-origin: left;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .stack.grow div {
+        animation: grow 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      @keyframes grow {
+        from {
+          transform: scaleX(0);
+        }
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 16px;
+        font-size: 0.85rem;
+      }
+      .keys span i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        margin-right: 6px;
+      }
+
+      .chart {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px;
+        height: 260px;
+      }
+      .yax {
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: space-between;
+        font-size: 0.7rem;
+        color: var(--muted);
+        text-align: right;
+        padding-bottom: 22px;
+      }
+      .yax span {
+        line-height: 0;
+      }
+      .plot {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 6px;
+        align-items: end;
+        padding-bottom: 22px;
+        padding-top: 0;
+        background: repeating-linear-gradient(
+          to top,
+          var(--line) 0 1px,
+          transparent 1px 20%
+        );
+        background-origin: content-box;
+        background-clip: content-box;
+      }
+      .col {
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        min-width: 0;
+      }
+      .col .b {
+        position: relative;
+        width: 100%;
+        border-radius: 4px 4px 0 0;
+        background: var(--lapis);
+        transform-origin: bottom;
+        transition: background 0.2s;
+      }
+      .col .b .v {
+        position: absolute;
+        left: 50%;
+        bottom: 100%;
+        transform: translateX(-50%);
+      }
+      .col .b.peak {
+        background: var(--saffron);
+      }
+      .plot.grow .b {
+        animation: growy 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      @keyframes growy {
+        from {
+          transform: scaleY(0);
+        }
+      }
+      .col .v {
+        font-size: 0.62rem;
+        font-weight: 800;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+      .col .x {
+        position: absolute;
+        bottom: -20px;
+        font-size: 0.66rem;
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .calc {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 28px;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 32px;
+        align-items: center;
+        margin-top: 56px;
+      }
+      .calc label {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 12px;
+      }
+      .calc input[type="range"] {
+        width: 100%;
+        accent-color: var(--lapis);
+      }
+      .calc .units {
+        font-family: var(--f-display);
+        font-size: 3.2rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .res {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .res div {
+        display: grid;
+      }
+      .res span {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .res b {
+        font-size: 1.4rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .res .profit b {
+        color: var(--lapis);
+      }
+      .res .neg b {
+        color: var(--red);
+      }
+      @media (max-width: 760px) {
+        .calc {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+      }
+
+      .chan {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .chan div {
+        padding: 18px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+      .chan div:hover {
+        transform: translateY(-4px);
+        border-color: var(--lapis);
+      }
+      .chan b {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .chan p {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      @media (max-width: 760px) {
+        .chan {
+          grid-template-columns: 1fr;
+        }
+      }
+      .risk li {
+        grid-template-columns: 1fr 1fr;
+      }
+      .risk li b {
+        font-weight: 700;
+      }
+      .risk li span {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      /* order */
+      #order {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      #order .eyebrow {
+        color: var(--saffron);
+      }
+      .order {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .order h2 {
+        font-size: clamp(2.4rem, 6vw, 4.6rem);
+      }
+      .order .bigprice {
+        font-family: var(--f-display);
+        font-size: clamp(4rem, 10vw, 7rem);
+        font-weight: 700;
+        line-height: 1;
+        color: var(--saffron);
+      }
+      .order p {
+        opacity: 0.75;
+        margin-top: 10px;
+      }
+      form {
+        display: grid;
+        gap: 12px;
+      }
+      form input {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid color-mix(in srgb, var(--bg) 25%, transparent);
+        background: color-mix(in srgb, var(--bg) 8%, transparent);
+        color: var(--bg);
+        font: inherit;
+      }
+      form input::placeholder {
+        color: color-mix(in srgb, var(--bg) 55%, transparent);
+      }
+      form .btn {
+        border-color: var(--saffron);
+        background: var(--saffron);
+        color: #151829;
+        justify-content: center;
+      }
+      .ok {
+        font-size: 0.9rem;
+        color: var(--saffron);
+      }
+      @media (max-width: 820px) {
+        .order {
+          grid-template-columns: 1fr;
+        }
+      }
+      footer {
+        padding-block: 28px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-delay: 0s !important;
+          transition-duration: 0.01ms !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="logo" viewBox="0 0 48 48">
+          <rect x="4" y="8" width="40" height="36" rx="6" fill="var(--lapis)" />
+          <rect
+            x="9"
+            y="13"
+            width="30"
+            height="26"
+            rx="2"
+            fill="var(--surface)"
+          />
+          <circle cx="24" cy="26" r="9" fill="var(--saffron)" />
+          <circle cx="28.5" cy="23" r="8" fill="var(--surface)" />
+          <path
+            d="M9 34 l8-7 6 5 5-4 11 9 v2 H9z"
+            fill="var(--lapis)"
+            opacity=".85"
+          />
+          <rect x="13" y="3" width="4" height="10" rx="2" fill="var(--ink)" />
+          <rect x="31" y="3" width="4" height="10" rx="2" fill="var(--ink)" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top" aria-label="Tempus">
+          <svg><use href="#logo" /></svg><b>Tempus</b>
+        </a>
+        <nav>
+          <a href="#idea" data-i="nav1">Идея</a>
+          <a href="#proto" data-i="nav2">Прототип</a>
+          <a href="#gallery" data-i="nav3">Картины</a>
+          <a href="#plan" data-i="nav4">Бизнес-план</a>
+          <a href="#order" data-i="nav5">Заказать</a>
+        </nav>
+        <div
+          class="lang"
+          id="lang"
+          data-l="ru"
+          role="group"
+          aria-label="Язык / Тіл"
+        >
+          <span class="pill"></span>
+          <button id="l-ru" aria-pressed="true" data-l="ru">РУС</button>
+          <button id="l-kz" aria-pressed="false" data-l="kz">ҚАЗ</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow in d1" data-i="h_eye">
+              Настольный календарь · 2027
+            </p>
+            <h1 class="in d2" data-i="h_title" data-html>
+              Carpe <em>diem</em>
+            </h1>
+            <p class="lead in d3" data-i="h_lead">
+              Календарь-домик, где рядом с сеткой дней стоит репродукция
+              великого художника, подобранная под время года. Двенадцать месяцев
+              — двенадцать шедевров у вас на столе.
+            </p>
+            <div class="hero-meta in d4">
+              <div class="price">
+                <b class="num">3 500 ₸</b
+                ><span data-i="h_price">за календарь</span>
+              </div>
+              <div class="btns">
+                <a class="btn primary" href="#proto" data-i="h_cta1"
+                  >Листать прототип</a
+                >
+                <a class="btn" href="#plan" data-i="h_cta2">Бизнес-план</a>
+              </div>
+            </div>
+          </div>
+          <div class="stage in d5" id="heroStage">
+            <div class="desk" id="heroDesk">
+              <div class="rings"></div>
+              <div class="page" id="heroPage"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="idea">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow" data-i="i_eye">Идея</p>
+            <h2 data-i="i_title">Календарь, на который хочется смотреть</h2>
+          </div>
+          <div class="idea">
+            <div class="reveal">
+              <p class="big" data-i="i_big">
+                Обычный настольный календарь стоит на столе целый год, но
+                смотреть на него скучно. Мы добавляем сбоку вертикальную панель
+                с картиной: январь — зима Брейгеля, май — маки Моне, сентябрь —
+                «Золотая осень» Левитана, декабрь — каток Медеу Абылхана
+                Кастеева. Каждый месяц меняется не только дата, но и настроение
+                рабочего места.
+              </p>
+              <div class="specs">
+                <span data-i="sp1">21 × 15 см</span>
+                <span data-i="sp2">13 листов: обложка + 12 месяцев</span>
+                <span data-i="sp3">Мелованная бумага 250 г/м²</span>
+                <span data-i="sp4">Спираль и подставка-домик</span>
+              </div>
+            </div>
+            <div class="feats">
+              <div class="feat reveal">
+                <h3 data-i="f1t">Картина по сезону</h3>
+                <p data-i="f1d">
+                  Каждая работа подобрана под свой месяц: снег, цветение, жатва,
+                  листопад.
+                </p>
+              </div>
+              <div class="feat reveal">
+                <h3 data-i="f2t">История на обороте</h3>
+                <p data-i="f2d">
+                  На обратной стороне листа — короткий рассказ о картине и
+                  художнике на русском и казахском.
+                </p>
+              </div>
+              <div class="feat reveal">
+                <h3 data-i="f3t">Праздники РК</h3>
+                <p data-i="f3d">
+                  В сетке отмечены государственные праздники и выходные
+                  Казахстана.
+                </p>
+              </div>
+              <div class="feat reveal">
+                <h3 data-i="f4t">Вторая жизнь листа</h3>
+                <p data-i="f4d">
+                  Панель с картиной отрывается по перфорации и становится
+                  открыткой или мини-постером.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="proto">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow" data-i="p_eye">Прототип</p>
+            <h2 data-i="p_title">Полистайте 2027 год</h2>
+            <p data-i="p_hint">
+              Переключайте месяцы стрелками, клавишами ← → или нажмите на
+              миниатюру.
+            </p>
+          </div>
+          <div class="proto">
+            <div class="reveal">
+              <div class="stage" id="protoStage">
+                <div class="desk" id="protoDesk" style="--rx: 6deg; --ry: 0deg">
+                  <div class="rings"></div>
+                  <div class="page" id="protoPage"></div>
+                </div>
+              </div>
+              <div class="ctrl">
+                <button class="arr" id="prev" aria-label="Previous">←</button>
+                <span class="count num" id="count">1 / 12</span>
+                <button class="arr" id="next" aria-label="Next">→</button>
+              </div>
+              <div class="strip" id="strip"></div>
+            </div>
+            <div class="story reveal" id="story" aria-live="polite">
+              <p class="eyebrow" id="sMonth"></p>
+              <p class="artist" id="sArtist"></p>
+              <h3 id="sTitle"></h3>
+              <p class="note" id="sNote"></p>
+              <div class="legend">
+                <span
+                  ><i style="background: var(--red)"></i
+                  ><span data-i="lg1">государственный праздник</span></span
+                >
+                <span
+                  ><i style="border: 1.5px solid var(--red)"></i
+                  ><span data-i="lg2">выходной</span></span
+                >
+              </div>
+              <p class="small" data-i="p_note">
+                На сайте показаны стилизованные эскизы картин. В печатном
+                календаре — музейные репродукции высокого разрешения.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow" data-i="g_eye">Коллекция 2027</p>
+            <h2 data-i="g_title">12 месяцев — 12 шедевров</h2>
+            <p data-i="g_lead">
+              Классика мировой живописи и казахстанский художник в финале года.
+              Нажмите на картину, чтобы открыть её месяц в прототипе.
+            </p>
+          </div>
+          <div class="gal" id="gal"></div>
+        </div>
+      </section>
+
+      <section
+        id="plan"
+        style="background: var(--surface); border-top: 1px solid var(--line)"
+      >
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow" data-i="b_eye">Бизнес-план</p>
+            <h2 data-i="b_title">Цифры первого года</h2>
+            <p data-i="b_lead">
+              Прогноз на 2027 год: продажи через Kaspi, соцсети и корпоративные
+              заказы. Все суммы — в тенге, расчёт ориентировочный.
+            </p>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi reveal hl">
+              <b class="num">3 500</b><span data-i="k1">цена за штуку, ₸</span>
+            </div>
+            <div class="kpi reveal">
+              <b class="num">2 100</b
+              ><span data-i="k2">затраты на штуку, ₸</span>
+            </div>
+            <div class="kpi reveal">
+              <b class="num">1 400</b
+              ><span data-i="k3">прибыль со штуки, ₸</span>
+            </div>
+            <div class="kpi reveal">
+              <b class="num">322</b><span data-i="k4">шт. до окупаемости</span>
+            </div>
+          </div>
+
+          <div class="plan-grid">
+            <div class="reveal">
+              <h3 data-i="b_aud">Кому продаём</h3>
+              <div class="aud">
+                <div>
+                  <span class="dot" style="background: var(--lapis)"></span>
+                  <p data-i="a1">
+                    <b>Офисные сотрудники и студенты</b> — календарь на рабочий
+                    стол, который радует каждый день.
+                  </p>
+                </div>
+                <div>
+                  <span class="dot" style="background: var(--saffron)"></span>
+                  <p data-i="a2" data-html>
+                    <b>Покупатели подарков</b> — Новый год, Наурыз, 8 Марта,
+                    День учителя.
+                  </p>
+                </div>
+                <div>
+                  <span class="dot" style="background: var(--red)"></span>
+                  <p data-i="a3" data-html>
+                    <b>Компании</b> — корпоративные подарки с логотипом на
+                    обложке.
+                  </p>
+                </div>
+                <div>
+                  <span class="dot" style="background: var(--ink)"></span>
+                  <p data-i="a4" data-html>
+                    <b>Любители искусства</b> — коллекция открыток, которую
+                    собирают за год.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal">
+              <h3 data-i="b_unit">Из чего состоят 3 500 ₸</h3>
+              <div class="stack" id="stack">
+                <div style="flex: 1300; background: #4a5aa8">1 300</div>
+                <div style="flex: 200; background: #7b86c4">200</div>
+                <div style="flex: 350; background: #a0a7d6; color: #151829">
+                  350
+                </div>
+                <div style="flex: 250; background: #c9a24a; color: #151829">
+                  250
+                </div>
+                <div style="flex: 1400; background: #2c7a4b">1 400</div>
+              </div>
+              <div class="keys">
+                <span
+                  ><i style="background: #4a5aa8"></i
+                  ><span data-i="u1">печать и сборка</span></span
+                >
+                <span
+                  ><i style="background: #7b86c4"></i
+                  ><span data-i="u2">упаковка</span></span
+                >
+                <span
+                  ><i style="background: #a0a7d6"></i
+                  ><span data-i="u3">комиссия и доставка</span></span
+                >
+                <span
+                  ><i style="background: #c9a24a"></i
+                  ><span data-i="u4">реклама</span></span
+                >
+                <span
+                  ><i style="background: #2c7a4b"></i
+                  ><span data-i="u5">прибыль</span></span
+                >
+              </div>
+            </div>
+
+            <div class="reveal">
+              <h3 data-i="b_start">Стартовые вложения</h3>
+              <ul class="list num">
+                <li>
+                  <span data-i="c1">Дизайн и вёрстка макета</span><b>150 000</b>
+                </li>
+                <li>
+                  <span data-i="c2" data-html
+                    >Права и файлы репродукций<small
+                      >большинство картин — общественное достояние; для Грабаря
+                      и Кастеева — договор с правообладателями</small
+                    ></span
+                  ><b>120 000</b>
+                </li>
+                <li>
+                  <span data-i="c3">Фото и видео для соцсетей</span
+                  ><b>80 000</b>
+                </li>
+                <li>
+                  <span data-i="c4">Магазин на Kaspi, сайт, домен</span
+                  ><b>60 000</b>
+                </li>
+                <li>
+                  <span data-i="c5">Пробный тираж и тесты</span><b>40 000</b>
+                </li>
+                <li>
+                  <span data-i="c6">Первая партия: 300 шт × 1 500 ₸</span
+                  ><b>450 000</b>
+                </li>
+                <li class="tot">
+                  <span data-i="c7">Итого</span><b>900 000 ₸</b>
+                </li>
+              </ul>
+            </div>
+
+            <div class="reveal">
+              <h3 data-i="b_sales">План продаж 2027, шт.</h3>
+              <div class="chart">
+                <div class="yax">
+                  <span>0</span><span>100</span><span>200</span><span>300</span
+                  ><span>400</span><span>500</span>
+                </div>
+                <div class="plot" id="plot"></div>
+              </div>
+              <p class="small" style="margin-top: 14px" data-i="b_sales_n">
+                Пик — ноябрь и декабрь: подарки к Новому году. Всего 1 610 шт.,
+                выручка 5 635 000 ₸. Окупаемость постоянных затрат — в мае.
+              </p>
+            </div>
+          </div>
+
+          <div class="calc reveal">
+            <div>
+              <label for="units" data-i="cl_l"
+                >Сколько календарей продадим за год?</label
+              >
+              <div class="units num" id="unitsOut">1 610</div>
+              <input
+                type="range"
+                id="units"
+                min="100"
+                max="4000"
+                step="10"
+                value="1610"
+              />
+            </div>
+            <div class="res">
+              <div><span data-i="r1">Выручка</span><b id="rRev"></b></div>
+              <div>
+                <span data-i="r2">Затраты на штуки</span><b id="rVar"></b>
+              </div>
+              <div>
+                <span data-i="r3">Постоянные затраты</span><b>450 000 ₸</b>
+              </div>
+              <div class="profit" id="rProfBox">
+                <span data-i="r4">Чистая прибыль</span><b id="rProf"></b>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 72px" class="reveal">
+            <h3 style="margin-bottom: 18px" data-i="b_chan">Каналы продаж</h3>
+            <div class="chan">
+              <div>
+                <b data-i="ch1t">Kaspi Магазин</b>
+                <p data-i="ch1d">
+                  Основной канал: доставка по всему Казахстану, рассрочка,
+                  отзывы.
+                </p>
+              </div>
+              <div>
+                <b data-i="ch2t">Instagram и TikTok</b>
+                <p data-i="ch2d">
+                  Короткие видео, где картины «оживают», и розыгрыши с
+                  блогерами-художниками.
+                </p>
+              </div>
+              <div>
+                <b data-i="ch3t">Корпоративные заказы</b>
+                <p data-i="ch3d">
+                  От 50 штук — 3 000 ₸ за календарь, логотип компании на
+                  обложке.
+                </p>
+              </div>
+              <div>
+                <b data-i="ch4t">Книжные и сувенирные магазины</b>
+                <p data-i="ch4d">
+                  Продажа под реализацию в Алматы, Астане и Шымкенте.
+                </p>
+              </div>
+              <div>
+                <b data-i="ch5t">Музейные лавки</b>
+                <p data-i="ch5d">
+                  Календарь как сувенир для гостей города и туристов.
+                </p>
+              </div>
+              <div>
+                <b data-i="ch6t">Ярмарки и маркеты</b>
+                <p data-i="ch6d">
+                  Новогодние и весенние маркеты: живые продажи и обратная связь.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 72px" class="reveal">
+            <h3 style="margin-bottom: 8px" data-i="b_risk">
+              Риски и как с ними справиться
+            </h3>
+            <ul class="list risk">
+              <li>
+                <b data-i="rk1">Сезонность спроса</b
+                ><span data-i="rk1s"
+                  >Календарь «с любого месяца» и корпоративные заказы в течение
+                  года.</span
+                >
+              </li>
+              <li>
+                <b data-i="rk2">Авторские права</b
+                ><span data-i="rk2s"
+                  >Берём работы в общественном достоянии, остальные — по
+                  лицензии.</span
+                >
+              </li>
+              <li>
+                <b data-i="rk3">Дешёвые конкуренты</b
+                ><span data-i="rk3s"
+                  >Продаём как арт-объект: отрывные открытки и истории
+                  картин.</span
+                >
+              </li>
+              <li>
+                <b data-i="rk4">Брак печати</b
+                ><span data-i="rk4s"
+                  >Пробный тираж и цветопроба перед каждой партией.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="order">
+        <div class="wrap order">
+          <div class="reveal">
+            <p class="eyebrow" data-i="o_eye">Предзаказ открыт</p>
+            <h2 data-i="o_title">Календарь «Tempus» 2027</h2>
+            <div class="bigprice num" style="margin-top: 18px">3 500 ₸</div>
+            <p data-i="o_lead">
+              Компаниям от 50 штук — 3 000 ₸ и логотип на обложке.
+            </p>
+          </div>
+          <form class="reveal" id="form">
+            <input
+              id="fName"
+              required
+              autocomplete="name"
+              data-ph="o_name"
+              placeholder="Ваше имя"
+            />
+            <input
+              id="fPhone"
+              required
+              type="tel"
+              autocomplete="tel"
+              data-ph="o_phone"
+              placeholder="Телефон"
+            />
+            <input
+              id="fQty"
+              type="number"
+              min="1"
+              value="1"
+              data-ph="o_qty"
+              placeholder="Количество"
+            />
+            <button class="btn" type="submit" data-i="o_btn">
+              Оставить заявку
+            </button>
+            <p class="ok" id="ok" hidden data-i="o_ok">
+              Спасибо! Это демо-версия сайта, поэтому заявка никуда не
+              отправлена.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Tempus</span>
+        <span data-i="foot">Carpe diem</span>
+      </div>
+    </footer>
+
+    <script>
+      /* ---------- data ---------- */
+      const MONTHS = {
+        ru: [
+          "Январь",
+          "Февраль",
+          "Март",
+          "Апрель",
+          "Май",
+          "Июнь",
+          "Июль",
+          "Август",
+          "Сентябрь",
+          "Октябрь",
+          "Ноябрь",
+          "Декабрь",
+        ],
+        kz: [
+          "Қаңтар",
+          "Ақпан",
+          "Наурыз",
+          "Сәуір",
+          "Мамыр",
+          "Маусым",
+          "Шілде",
+          "Тамыз",
+          "Қыркүйек",
+          "Қазан",
+          "Қараша",
+          "Желтоқсан",
+        ],
+      };
+      const SHORT = {
+        ru: [
+          "янв",
+          "фев",
+          "мар",
+          "апр",
+          "май",
+          "июн",
+          "июл",
+          "авг",
+          "сен",
+          "окт",
+          "ноя",
+          "дек",
+        ],
+        kz: [
+          "қаң",
+          "ақп",
+          "нау",
+          "сәу",
+          "мам",
+          "мау",
+          "шіл",
+          "там",
+          "қыр",
+          "қаз",
+          "қар",
+          "жел",
+        ],
+      };
+      const WD = {
+        ru: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
+        kz: ["Дс", "Сс", "Ср", "Бс", "Жм", "Сн", "Жс"],
+      };
+      const ART = [
+        {
+          s: "snow",
+          y: 1565,
+          a: { ru: "Питер Брейгель Старший", kz: "Питер Брейгель (үлкені)" },
+          t: { ru: "Охотники на снегу", kz: "Қардағы аңшылар" },
+          n: {
+            ru: "Самый узнаваемый зимний пейзаж в истории живописи: охотники возвращаются в деревню, внизу катаются на замёрзших прудах.",
+            kz: "Кескіндеме тарихындағы ең танымал қысқы пейзаж: аңшылар ауылға оралып келеді, төменде адамдар мұз айдынында сырғанайды.",
+          },
+        },
+        {
+          s: "feb",
+          y: 1904,
+          a: { ru: "Игорь Грабарь", kz: "Игорь Грабарь" },
+          t: { ru: "Февральская лазурь", kz: "Ақпан көгілдірі" },
+          n: {
+            ru: "Берёзы на фоне ярко-синего неба: художник писал её прямо в снегу, в траншее, чтобы смотреть на деревья снизу.",
+            kz: "Ашық көк аспан аясындағы қайыңдар: суретші ағаштарға төменнен қарау үшін оны қардың ішінде, ор қазып отырып салған.",
+          },
+        },
+        {
+          s: "march",
+          y: 1895,
+          a: { ru: "Исаак Левитан", kz: "Исаак Левитан" },
+          t: { ru: "Март", kz: "Наурыз" },
+          n: {
+            ru: "Последний снег, синие тени и солнечная стена дома. Картина о первом тепле, когда весна уже чувствуется.",
+            kz: "Соңғы қар, көгілдір көлеңкелер және күн түскен үй қабырғасы. Көктем сезіле бастаған алғашқы жылу туралы сурет.",
+          },
+        },
+        {
+          s: "almond",
+          y: 1890,
+          a: { ru: "Винсент Ван Гог", kz: "Винсент Ван Гог" },
+          t: { ru: "Цветущие ветки миндаля", kz: "Гүлдеген бадам бұтақтары" },
+          n: {
+            ru: "Ван Гог написал её в подарок новорождённому племяннику. Белые цветы на бирюзовом небе — символ новой жизни.",
+            kz: "Ван Гог бұл суретті жаңа туған жиеніне сыйлық ретінде салған. Көгілдір аспандағы ақ гүлдер — жаңа өмірдің белгісі.",
+          },
+        },
+        {
+          s: "poppies",
+          y: 1873,
+          a: { ru: "Клод Моне", kz: "Клод Моне" },
+          t: { ru: "Маки", kz: "Көкнәрлер" },
+          n: {
+            ru: "Жена и сын художника гуляют по полю, усыпанному маками. Тёплый майский день, переданный одними мазками.",
+            kz: "Суретшінің әйелі мен ұлы көкнәр жайқалған алқапта серуендеп жүр. Жылы мамыр күні тек жағындылармен берілген.",
+          },
+        },
+        {
+          s: "rye",
+          y: 1878,
+          a: { ru: "Иван Шишкин", kz: "Иван Шишкин" },
+          t: { ru: "Рожь", kz: "Қарабидай" },
+          n: {
+            ru: "Золотое поле и могучие сосны под высоким летним небом. Шишкин называл это «раздолье, простор, угодье».",
+            kz: "Биік жазғы аспан астындағы алтын алқап пен алып қарағайлар. Шишкин мұны «кеңдік, байлық» деп атаған.",
+          },
+        },
+        {
+          s: "lilies",
+          y: 1899,
+          a: { ru: "Клод Моне", kz: "Клод Моне" },
+          t: { ru: "Пруд с кувшинками", kz: "Тұңғиықтар тоғаны" },
+          n: {
+            ru: "Японский мостик в саду Моне в Живерни. Зелень, вода и прохлада в самый жаркий месяц года.",
+            kz: "Моненің Живернидегі бағындағы жапон көпірі. Жылдың ең ыстық айындағы жасыл түс, су және салқындық.",
+          },
+        },
+        {
+          s: "wheat",
+          y: 1889,
+          a: { ru: "Винсент Ван Гог", kz: "Винсент Ван Гог" },
+          t: {
+            ru: "Пшеничное поле с кипарисами",
+            kz: "Кипаристері бар бидай алқабы",
+          },
+          n: {
+            ru: "Спелая пшеница, вихри облаков и тёмное пламя кипариса. Август — время урожая.",
+            kz: "Піскен бидай, бұйра бұлттар және кипаристің қою жалыны. Тамыз — егін жинау уақыты.",
+          },
+        },
+        {
+          s: "gold",
+          y: 1895,
+          a: { ru: "Исаак Левитан", kz: "Исаак Левитан" },
+          t: { ru: "Золотая осень", kz: "Алтын күз" },
+          n: {
+            ru: "Самая солнечная картина Левитана: золотые берёзы, синяя речка и последние зелёные поля.",
+            kz: "Левитанның ең шуақты суреті: алтын қайыңдар, көк өзен және соңғы жасыл алқаптар.",
+          },
+        },
+        {
+          s: "sokol",
+          y: 1879,
+          a: { ru: "Исаак Левитан", kz: "Исаак Левитан" },
+          t: { ru: "Осенний день. Сокольники", kz: "Күзгі күн. Сокольники" },
+          n: {
+            ru: "Одинокая фигура на аллее, усыпанной листьями. Картину купил Третьяков, и это стало первым признанием Левитана.",
+            kz: "Жапырақ төселген аллеядағы жалғыз адам. Суретті Третьяков сатып алып, бұл Левитанның алғашқы мойындалуы болды.",
+          },
+        },
+        {
+          s: "sunrise",
+          y: 1872,
+          a: { ru: "Клод Моне", kz: "Клод Моне" },
+          t: {
+            ru: "Впечатление. Восходящее солнце",
+            kz: "Әсер. Шығып келе жатқан күн",
+          },
+          n: {
+            ru: "Написана в ноябре 1872 года в порту Гавра. От её названия произошло слово «импрессионизм».",
+            kz: "1872 жылдың қарашасында Гавр портында салынған. «Импрессионизм» сөзі осы суреттің атауынан шыққан.",
+          },
+        },
+        {
+          s: "medeu",
+          y: 1951,
+          a: { ru: "Абылхан Кастеев", kz: "Әбілхан Қастеев" },
+          t: {
+            ru: "Высокогорный каток Медеу",
+            kz: "Медеу биік таулы мұз айдыны",
+          },
+          n: {
+            ru: "Основоположник казахской живописи пишет Заилийский Алатау и знаменитый каток. Зимний финал года — на родной земле.",
+            kz: "Қазақ кескіндемесінің негізін салушы Іле Алатауы мен әйгілі мұз айдынын бейнелейді. Жылдың қысқы мәресі — туған жерде.",
+          },
+        },
+      ];
+      const SALES = [60, 70, 90, 80, 80, 70, 70, 110, 140, 160, 260, 420];
+      const YEAR = 2027;
+      // Kazakhstan public holidays 2027 (Kurban ait date is approximate)
+      const HOL = {
+        "0-1": 1,
+        "0-2": 1,
+        "0-7": 1,
+        "2-8": 1,
+        "2-21": 1,
+        "2-22": 1,
+        "2-23": 1,
+        "4-1": 1,
+        "4-7": 1,
+        "4-9": 1,
+        "4-16": 1,
+        "6-6": 1,
+        "7-30": 1,
+        "9-25": 1,
+        "11-16": 1,
+      };
+
+      const T = {
+        ru: {},
+        kz: {
+          nav1: "Идея",
+          nav2: "Прототип",
+          nav3: "Суреттер",
+          nav4: "Бизнес-жоспар",
+          nav5: "Тапсырыс",
+          h_eye: "Үстел күнтізбесі · 2027",
+          h_title: "Carpe <em>diem</em>",
+          h_lead:
+            "Күндер торының жанында жыл мезгіліне сай таңдалған ұлы суретшінің репродукциясы тұратын үстел күнтізбесі. Он екі ай — үстеліңізде он екі туынды.",
+          h_price: "бір күнтізбе",
+          h_cta1: "Прототипті парақтау",
+          h_cta2: "Бизнес-жоспар",
+          i_eye: "Идея",
+          i_title: "Қарағың келетін күнтізбе",
+          i_big:
+            "Кәдімгі үстел күнтізбесі жыл бойы үстелде тұрады, бірақ оған қарау қызықсыз. Біз оның бүйіріне сурет салынған тік панель қосамыз: қаңтарда — Брейгельдің қысы, мамырда — Моненің көкнәрлері, қыркүйекте — Левитанның «Алтын күзі», желтоқсанда — Әбілхан Қастеевтің Медеу мұз айдыны. Әр ай сайын тек күн ғана емес, жұмыс орнының көңіл-күйі де өзгереді.",
+          sp1: "21 × 15 см",
+          sp2: "13 парақ: мұқаба + 12 ай",
+          sp3: "250 г/м² борланған қағаз",
+          sp4: "Серіппе және үйшік-тұғыр",
+          f1t: "Маусымға сай сурет",
+          f1d: "Әр туынды өз айына сай таңдалған: қар, гүлдену, орақ, жапырақ түсу.",
+          f2t: "Артқы беттегі тарих",
+          f2d: "Парақтың артқы бетінде — сурет пен суретші туралы қысқаша әңгіме қазақ және орыс тілдерінде.",
+          f3t: "ҚР мерекелері",
+          f3d: "Торда Қазақстанның мемлекеттік мерекелері мен демалыс күндері белгіленген.",
+          f4t: "Парақтың екінші өмірі",
+          f4d: "Суреті бар панель перфорация бойынша жыртылып, ашықхатқа немесе шағын постерге айналады.",
+          p_eye: "Прототип",
+          p_title: "2027 жылды парақтап көріңіз",
+          p_hint:
+            "Айларды көрсеткілермен, ← → пернелерімен ауыстырыңыз немесе кішкентай суретті басыңыз.",
+          lg1: "мемлекеттік мереке",
+          lg2: "демалыс күні",
+          p_note:
+            "Сайтта суреттердің стильдендірілген эскиздері көрсетілген. Басылған күнтізбеде — жоғары сапалы музей репродукциялары.",
+          g_eye: "2027 топтамасы",
+          g_title: "12 ай — 12 туынды",
+          g_lead:
+            "Әлемдік кескіндеме классикасы және жыл соңында қазақстандық суретші. Айын прототиптен ашу үшін суретті басыңыз.",
+          b_eye: "Бизнес-жоспар",
+          b_title: "Бірінші жылдың сандары",
+          b_lead:
+            "2027 жылға болжам: Kaspi, әлеуметтік желілер және корпоративтік тапсырыстар арқылы сату. Барлық сома теңгемен, есеп шамамен алынған.",
+          k1: "бір данасының бағасы, ₸",
+          k2: "бір данаға шығын, ₸",
+          k3: "бір данадан пайда, ₸",
+          k4: "дана — өтелу нүктесі",
+          b_aud: "Кімге сатамыз",
+          a1: "<b>Кеңсе қызметкерлері мен студенттер</b> — күн сайын қуантатын үстел күнтізбесі.",
+          a2: "<b>Сыйлық іздеушілер</b> — Жаңа жыл, Наурыз, 8 Наурыз, Мұғалімдер күні.",
+          a3: "<b>Компаниялар</b> — мұқабасында логотипі бар корпоративтік сыйлықтар.",
+          a4: "<b>Өнер сүйер қауым</b> — бір жыл бойы жиналатын ашықхаттар топтамасы.",
+          b_unit: "3 500 ₸ неден тұрады",
+          u1: "басып шығару және жинау",
+          u2: "қаптама",
+          u3: "комиссия және жеткізу",
+          u4: "жарнама",
+          u5: "пайда",
+          b_start: "Бастапқы салым",
+          c1: "Макет дизайны мен беттеу",
+          c2: "Репродукция құқықтары мен файлдары<small>суреттердің көбі — қоғамдық игілік; Грабарь мен Қастеев үшін — құқық иелерімен келісімшарт</small>",
+          c3: "Әлеуметтік желілерге фото және видео",
+          c4: "Kaspi дүкені, сайт, домен",
+          c5: "Сынақ тиражы мен тесттер",
+          c6: "Бірінші партия: 300 дана × 1 500 ₸",
+          c7: "Барлығы",
+          b_sales: "2027 сату жоспары, дана",
+          b_sales_n:
+            "Шың — қараша мен желтоқсан: Жаңа жылдық сыйлықтар. Барлығы 1 610 дана, түсім 5 635 000 ₸. Тұрақты шығындар мамырда өтеледі.",
+          cl_l: "Жылына қанша күнтізбе сатамыз?",
+          r1: "Түсім",
+          r2: "Даналарға шығын",
+          r3: "Тұрақты шығындар",
+          r4: "Таза пайда",
+          b_chan: "Сату арналары",
+          ch1t: "Kaspi Дүкен",
+          ch1d: "Негізгі арна: бүкіл Қазақстан бойынша жеткізу, бөліп төлеу, пікірлер.",
+          ch2t: "Instagram және TikTok",
+          ch2d: "Суреттер «жанданатын» қысқа видеолар және суретші-блогерлермен ұтыс ойындары.",
+          ch3t: "Корпоративтік тапсырыстар",
+          ch3d: "50 данадан бастап — бір күнтізбе 3 000 ₸, мұқабада компания логотипі.",
+          ch4t: "Кітап және кәдесый дүкендері",
+          ch4d: "Алматы, Астана және Шымкентте сатуға беру.",
+          ch5t: "Музей дүкендері",
+          ch5d: "Қала қонақтары мен туристерге арналған кәдесый.",
+          ch6t: "Жәрмеңкелер мен маркеттер",
+          ch6d: "Жаңа жылдық және көктемгі маркеттер: тікелей сату және кері байланыс.",
+          b_risk: "Тәуекелдер және оларды шешу жолы",
+          rk1: "Сұраныстың маусымдылығы",
+          rk1s: "«Кез келген айдан басталатын» күнтізбе және жыл бойғы корпоративтік тапсырыстар.",
+          rk2: "Авторлық құқық",
+          rk2s: "Қоғамдық игіліктегі туындыларды аламыз, қалғанын — лицензиямен.",
+          rk3: "Арзан бәсекелестер",
+          rk3s: "Өнер туындысы ретінде сатамыз: жыртылатын ашықхаттар мен суреттер тарихы.",
+          rk4: "Баспа ақауы",
+          rk4s: "Әр партия алдында сынақ тиражы және түс сынамасы.",
+          o_eye: "Алдын ала тапсырыс ашық",
+          o_title: "«Tempus» күнтізбесі 2027",
+          o_lead:
+            "Компанияларға 50 данадан бастап — 3 000 ₸ және мұқабада логотип.",
+          o_name: "Атыңыз",
+          o_phone: "Телефон",
+          o_qty: "Саны",
+          o_btn: "Өтінім қалдыру",
+          o_ok: "Рахмет! Бұл сайттың демо-нұсқасы, сондықтан өтінім ешқайда жіберілген жоқ.",
+          foot: "Carpe diem",
+        },
+      };
+      // capture Russian defaults from the markup
+      document.querySelectorAll("[data-i]").forEach((el) => {
+        T.ru[el.dataset.i] =
+          el.hasAttribute("data-html") || el.querySelector("small,b,em")
+            ? el.innerHTML
+            : el.textContent;
+      });
+      document.querySelectorAll("[data-ph]").forEach((el) => {
+        T.ru[el.dataset.ph] = el.placeholder;
+      });
+      const UI = {
+        ru: { year: "год", of: "из" },
+        kz: { year: "жыл", of: "/" },
+      };
+
+      let lang = "ru";
+      try {
+        const s = localStorage.getItem("aysuret-lang");
+        if (s === "kz" || s === "ru") lang = s;
+      } catch (e) {}
+
+      /* ---------- painter ---------- */
+      function rng(seed) {
+        let s = (seed * 2654435761) >>> 0 || 1;
+        return () => {
+          s ^= s << 13;
+          s >>>= 0;
+          s ^= s >>> 17;
+          s ^= s << 5;
+          s >>>= 0;
+          return s / 4294967296;
+        };
+      }
+      function paint(cv, idx) {
+        const r = cv.getBoundingClientRect();
+        const W = Math.max(30, r.width),
+          H = Math.max(40, r.height);
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = Math.round(W * dpr);
+        cv.height = Math.round(H * dpr);
+        const c = cv.getContext("2d");
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const R = rng(idx * 977 + 13);
+        const sc = W / 300;
+        const P = {
+          grad(stops, y0 = 0, y1 = 1) {
+            const g = c.createLinearGradient(0, y0 * H, 0, y1 * H);
+            stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s));
+            c.fillStyle = g;
+            c.fillRect(0, y0 * H, W, (y1 - y0) * H);
+          },
+          dab(x, y, len, wid, ang, col, al = 0.85) {
+            c.save();
+            c.globalAlpha = al;
+            c.translate(x * W, y * H);
+            c.rotate(ang);
+            c.strokeStyle = col;
+            c.lineCap = "round";
+            c.lineWidth = Math.max(0.6, wid * W);
+            c.beginPath();
+            c.moveTo((-len * W) / 2, 0);
+            c.lineTo((len * W) / 2, 0);
+            c.stroke();
+            c.restore();
+          },
+          dabs(
+            n,
+            area,
+            cols,
+            len = 0.05,
+            wid = 0.015,
+            ang = 0,
+            jit = 0.35,
+            al = 0.85,
+          ) {
+            n = Math.round(n);
+            for (let i = 0; i < n; i++) {
+              const p = area();
+              if (!p) continue;
+              P.dab(
+                p[0],
+                p[1],
+                len * (0.5 + R() * 0.9),
+                wid * (0.6 + R() * 0.8),
+                (typeof ang === "function" ? ang(p[0], p[1]) : ang) +
+                  (R() - 0.5) * 2 * jit,
+                cols[(R() * cols.length) | 0],
+                al,
+              );
+            }
+          },
+          box: (x0, x1, y0, y1) => () => [
+            x0 + R() * (x1 - x0),
+            y0 + R() * (y1 - y0),
+          ],
+          under:
+            (f, yMax = 1) =>
+            () => {
+              const x = R();
+              const y0 = f(x);
+              return [x, y0 + R() * (yMax - y0)];
+            },
+          above:
+            (f, yMin = 0) =>
+            () => {
+              const x = R();
+              const y1 = f(x);
+              return [x, yMin + R() * (y1 - yMin)];
+            },
+          ell: (cx, cy, rx, ry) => () => {
+            const a = R() * 6.283,
+              d = Math.sqrt(R());
+            return [cx + Math.cos(a) * rx * d, cy + Math.sin(a) * ry * d];
+          },
+          poly(f, col, yb = 1) {
+            c.fillStyle = col;
+            c.beginPath();
+            c.moveTo(0, yb * H);
+            for (let x = 0; x <= 1.001; x += 0.01) c.lineTo(x * W, f(x) * H);
+            c.lineTo(W, yb * H);
+            c.closePath();
+            c.fill();
+          },
+          line(x1, y1, x2, y2, w, col, al = 1) {
+            c.save();
+            c.globalAlpha = al;
+            c.strokeStyle = col;
+            c.lineCap = "round";
+            c.lineWidth = Math.max(0.5, w * W);
+            c.beginPath();
+            c.moveTo(x1 * W, y1 * H);
+            c.lineTo(x2 * W, y2 * H);
+            c.stroke();
+            c.restore();
+          },
+          dot(x, y, rad, col, al = 1) {
+            c.save();
+            c.globalAlpha = al;
+            c.fillStyle = col;
+            c.beginPath();
+            c.arc(x * W, y * H, Math.max(0.6, rad * W), 0, 6.283);
+            c.fill();
+            c.restore();
+          },
+          tree(x, y, h, col, w = 0.008) {
+            P.line(x, y, x + (R() - 0.5) * 0.01, y - h, w, col);
+            for (let k = 0; k < 10; k++) {
+              const t = 0.25 + R() * 0.7,
+                yy = y - h * t,
+                l = (1 - t) * 0.12 + 0.02,
+                s = R() < 0.5 ? -1 : 1;
+              P.line(
+                x,
+                yy,
+                x + s * l,
+                yy - l * 0.6 * (H / W > 1 ? 0.7 : 1),
+                w * 0.35,
+                col,
+              );
+            }
+          },
+          spruce(x, y, h, col) {
+            c.fillStyle = col;
+            for (let k = 0; k < 4; k++) {
+              const t = k / 4,
+                w = (0.5 - t * 0.35) * h * 0.55;
+              c.beginPath();
+              c.moveTo((x - w) * W, (y - h * t) * H);
+              c.lineTo((x + w) * W, (y - h * t) * H);
+              c.lineTo(x * W, (y - h * (t + 0.45)) * H);
+              c.closePath();
+              c.fill();
+            }
+          },
+          branch(x, y, ang, len, w, d, col, ends) {
+            const x2 = x + Math.cos(ang) * len,
+              y2 = y + Math.sin(ang) * len * (W / H);
+            P.line(x, y, x2, y2, w, col);
+            if (d <= 0) {
+              ends.push([x2, y2]);
+              return;
+            }
+            const n = 2 + (R() < 0.4 ? 1 : 0);
+            for (let i = 0; i < n; i++)
+              P.branch(
+                x2,
+                y2,
+                ang + (R() - 0.5) * 1.3,
+                len * (0.6 + R() * 0.2),
+                w * 0.65,
+                d - 1,
+                col,
+                ends,
+              );
+            if (R() < 0.6) ends.push([x2, y2]);
+          },
+        };
+        const S = {
+          snow() {
+            P.grad(["#a9b9ad", "#c6cfbf", "#dfe2d6"], 0, 0.55);
+            P.dabs(
+              260,
+              P.box(0, 1, 0, 0.42),
+              ["#b6c3b4", "#c9d1c1", "#a3b3a6"],
+              0.07,
+              0.025,
+              0,
+              0.15,
+              0.45,
+            );
+            P.poly(
+              (x) =>
+                0.36 -
+                0.07 * Math.abs(Math.sin(x * 9 + 1)) -
+                0.03 * Math.sin(x * 23),
+              "#7e8f86",
+            );
+            P.poly((x) => 0.43 + 0.01 * Math.sin(x * 14), "#93aaa3");
+            P.dabs(
+              420,
+              P.box(0, 1, 0.43, 0.66),
+              ["#8eaaa4", "#a9c0b8", "#7d9993", "#e4e8e0"],
+              0.05,
+              0.012,
+              0,
+              0.1,
+              0.8,
+            );
+            for (let i = 0; i < 40; i++)
+              P.dot(R(), 0.5 + R() * 0.14, 0.004, "#2a2826", 0.9);
+            P.poly((x) => 0.5 + x * 0.26, "#e9ece5");
+            P.dabs(
+              700,
+              P.under((x) => 0.5 + x * 0.26),
+              ["#f3f4ef", "#e2e6de", "#d3d9d1", "#f8f8f4"],
+              0.06,
+              0.02,
+              -0.25,
+              0.15,
+              0.9,
+            );
+            [
+              [0.08, 0.6, 0.46],
+              [0.22, 0.62, 0.44],
+              [0.36, 0.66, 0.38],
+              [0.5, 0.7, 0.32],
+              [0.62, 0.74, 0.26],
+            ].forEach(([x, y, h]) => P.tree(x, y, h, "#2d2823", 0.009));
+            for (let i = 0; i < 5; i++) {
+              const x = 0.18 + i * 0.07,
+                y = 0.7 + i * 0.02;
+              P.line(x, y, x, y - 0.06, 0.018, "#2b2522");
+              P.dot(x, y - 0.07, 0.008, "#2b2522");
+            }
+            for (let i = 0; i < 10; i++)
+              P.dab(
+                0.12 + R() * 0.4,
+                0.74 + R() * 0.06,
+                0.02,
+                0.008,
+                0,
+                "#3a312b",
+                0.9,
+              );
+            for (let i = 0; i < 4; i++) {
+              const x = 0.5 + R() * 0.4,
+                y = 0.08 + R() * 0.15;
+              P.line(x - 0.02, y - 0.01, x, y, 0.004, "#222");
+              P.line(x, y, x + 0.02, y - 0.01, 0.004, "#222");
+            }
+          },
+          feb() {
+            P.grad(["#1f4fb0", "#3f72cf", "#8fb4e6"], 0, 0.85);
+            P.dabs(
+              300,
+              P.box(0, 1, 0, 0.85),
+              ["#2a5cc0", "#4a7ed6", "#3566c6"],
+              0.06,
+              0.03,
+              -0.4,
+              0.3,
+              0.35,
+            );
+            const ends = [];
+            [
+              [0.32, 1, -1.45, 0.045],
+              [0.55, 1, -1.62, 0.035],
+              [0.78, 1, -1.75, 0.025],
+              [0.15, 1, -1.35, 0.02],
+            ].forEach(([x, y, a, w]) => {
+              const x2 = x + Math.cos(a) * 1.1,
+                y2 = y + Math.sin(a) * 1.1 * (W / H);
+              P.line(x, y, x2, y2, w, "#f2efe6");
+              for (let k = 0; k < 14; k++) {
+                const t = R();
+                P.dab(
+                  x + (x2 - x) * t,
+                  y + (y2 - y) * t,
+                  w * 0.7,
+                  0.006,
+                  0,
+                  "#2a2a2a",
+                  0.9,
+                );
+              }
+              for (let k = 0; k < 6; k++) {
+                const t = 0.3 + R() * 0.6;
+                P.branch(
+                  x + (x2 - x) * t,
+                  y + (y2 - y) * t,
+                  a + (R() - 0.5) * 1.8,
+                  0.12,
+                  w * 0.25,
+                  3,
+                  "#8b6a55",
+                  ends,
+                );
+              }
+            });
+            ends.forEach(([x, y]) =>
+              P.dabs(
+                3,
+                P.ell(x, y, 0.02, 0.015),
+                ["#d9b077", "#c98d5a", "#e8c690"],
+                0.02,
+                0.008,
+                0,
+                1,
+                0.8,
+              ),
+            );
+            P.poly((x) => 0.86 + 0.03 * Math.sin(x * 5), "#eef0f6");
+            P.dabs(
+              160,
+              P.under((x) => 0.86 + 0.03 * Math.sin(x * 5)),
+              ["#ffffff", "#c9d4ee", "#b5c3e6"],
+              0.06,
+              0.015,
+              0,
+              0.1,
+              0.9,
+            );
+          },
+          march() {
+            P.grad(["#7fb1e0", "#b9d6ee"], 0, 0.4);
+            P.dabs(
+              200,
+              P.box(0, 1, 0.18, 0.5),
+              ["#2f3d2e", "#3d4c38", "#253226", "#4a5a42"],
+              0.012,
+              0.02,
+              1.57,
+              0.3,
+              0.95,
+            );
+            for (let i = 0; i < 6; i++) {
+              const x = 0.05 + R() * 0.4;
+              P.line(x, 0.5, x, 0.15 + R() * 0.1, 0.008, "#e9e6dc");
+            }
+            c.fillStyle = "#e2c26b";
+            c.fillRect(0.55 * W, 0.3 * H, 0.45 * W, 0.24 * H);
+            P.dabs(
+              80,
+              P.box(0.55, 1, 0.3, 0.54),
+              ["#e9cc78", "#d8b257", "#f0d88e"],
+              0.03,
+              0.02,
+              1.57,
+              0.2,
+              0.8,
+            );
+            c.fillStyle = "#8a7f72";
+            c.beginPath();
+            c.moveTo(0.52 * W, 0.31 * H);
+            c.lineTo(0.8 * W, 0.22 * H);
+            c.lineTo(1.02 * W, 0.31 * H);
+            c.fill();
+            for (let i = 0; i < 3; i++)
+              ((c.fillStyle = "#5b6a7a"),
+                c.fillRect(
+                  (0.62 + i * 0.12) * W,
+                  0.38 * H,
+                  0.05 * W,
+                  0.07 * H,
+                ));
+            P.poly((x) => 0.53, "#f2f3f5");
+            P.dabs(
+              500,
+              P.box(0, 1, 0.53, 1),
+              ["#ffffff", "#e8ecf2", "#a9bfdc", "#9fb4d6"],
+              0.07,
+              0.018,
+              0.05,
+              0.15,
+              0.85,
+            );
+            P.dabs(
+              60,
+              P.box(0.3, 0.7, 0.6, 0.9),
+              ["#c4ad82", "#b39a6d"],
+              0.05,
+              0.02,
+              -0.6,
+              0.2,
+              0.7,
+            );
+            P.line(0.6, 0.58, 0.71, 0.58, 0.035, "#6b4a2e");
+            P.line(0.62, 0.6, 0.62, 0.64, 0.008, "#5a3d26");
+            P.line(0.7, 0.6, 0.7, 0.64, 0.008, "#5a3d26");
+            P.line(0.71, 0.57, 0.74, 0.54, 0.015, "#6b4a2e");
+            P.line(0.5, 0.6, 0.58, 0.6, 0.02, "#4a3a2c");
+          },
+          almond() {
+            P.grad(["#4fa6bd", "#6fbccb", "#8fd0d4"]);
+            P.dabs(
+              600,
+              P.box(0, 1, 0, 1),
+              ["#5ab2c4", "#79c4cf", "#4898b0", "#8ed0d6"],
+              0.05,
+              0.022,
+              () => R() * 3,
+              0.5,
+              0.5,
+            );
+            const ends = [];
+            P.branch(-0.05, 0.85, -0.6, 0.4, 0.035, 4, "#3b2d27", ends);
+            P.branch(0.2, 1.05, -1.2, 0.35, 0.03, 4, "#4a3a30", ends);
+            P.branch(1.05, 0.3, 3.5, 0.3, 0.025, 3, "#3b2d27", ends);
+            ends.forEach(([x, y]) => {
+              if (R() < 0.75) {
+                for (let k = 0; k < 5; k++) {
+                  const a = k * 1.256,
+                    rr = 0.018;
+                  P.dot(
+                    x + Math.cos(a) * rr,
+                    y + Math.sin(a) * rr * (W / H),
+                    0.012,
+                    "#f7f5ee",
+                    0.95,
+                  );
+                }
+                P.dot(x, y, 0.006, "#e3b6b0");
+              }
+            });
+          },
+          poppies() {
+            P.grad(["#8fb2d8", "#c4d6ea", "#e8eef3"], 0, 0.5);
+            P.dabs(
+              60,
+              P.box(0, 1, 0, 0.35),
+              ["#ffffff", "#eef2f7"],
+              0.12,
+              0.06,
+              0,
+              0.3,
+              0.6,
+            );
+            P.poly((x) => 0.4 + 0.03 * Math.sin(x * 6), "#4f6a3a");
+            P.dabs(
+              160,
+              P.box(0, 1, 0.36, 0.5),
+              ["#3e5a30", "#5a7a40", "#2f4a28"],
+              0.02,
+              0.03,
+              1.57,
+              0.4,
+              0.9,
+            );
+            P.poly((x) => 0.47 + 0.08 * x, "#9ab36a");
+            P.dabs(
+              600,
+              P.under((x) => 0.47 + 0.08 * x),
+              ["#9ab36a", "#86a35a", "#b7c58a", "#c9cf98"],
+              0.05,
+              0.018,
+              -0.2,
+              0.3,
+              0.85,
+            );
+            P.dabs(
+              500,
+              () => {
+                const x = R() * 0.75,
+                  y = 0.6 + R() * 0.4;
+                return y > 0.55 + x * 0.4 ? null : [x, y];
+              },
+              ["#d63a25", "#e2502f", "#b8291c"],
+              0.012,
+              0.012,
+              0,
+              1,
+              0.95,
+            );
+            [
+              [0.35, 0.68],
+              [0.6, 0.78],
+            ].forEach(([x, y], i) => {
+              P.line(x, y, x, y - 0.09, 0.025, i ? "#2a2f3c" : "#3c4152");
+              P.dot(x, y - 0.105, 0.012, "#e8dcc8");
+              if (!i) {
+                P.dot(x - 0.01, y - 0.14, 0.05, "#4a5f86", 0.9);
+              }
+            });
+          },
+          rye() {
+            P.grad(["#a9c8e8", "#dde8f0", "#f2efe2"], 0, 0.55);
+            P.dabs(
+              80,
+              P.box(0, 1, 0, 0.4),
+              ["#ffffff", "#f3f5f7"],
+              0.14,
+              0.05,
+              0,
+              0.2,
+              0.6,
+            );
+            P.poly((x) => 0.55, "#d9b85a");
+            P.dabs(
+              800,
+              P.box(0, 1, 0.55, 1),
+              ["#d9b85a", "#c9a24a", "#e8cf7c", "#b8913b"],
+              0.012,
+              0.012,
+              1.4,
+              0.4,
+              0.9,
+            );
+            P.dabs(
+              60,
+              P.box(0.4, 0.6, 0.6, 1),
+              ["#c7b8a0", "#b3a48c"],
+              0.03,
+              0.02,
+              1.3,
+              0.3,
+              0.6,
+            );
+            [
+              [0.2, 0.58, 0.5],
+              [0.42, 0.56, 0.52],
+              [0.7, 0.6, 0.48],
+              [0.85, 0.57, 0.4],
+            ].forEach(([x, y, h]) => {
+              P.line(x, y, x, y - h, 0.012, "#6b4a32");
+              P.dabs(
+                90,
+                P.ell(x, y - h * 0.88, 0.09, 0.08),
+                ["#2c4a2a", "#38582f", "#1f3a22"],
+                0.04,
+                0.02,
+                0,
+                1.2,
+                0.95,
+              );
+            });
+            for (let i = 0; i < 10; i++) {
+              const x = R();
+              P.line(x, 0.56, x, 0.5, 0.008, "#4a6a52", 0.6);
+            }
+          },
+          lilies() {
+            P.grad(["#2c5030", "#4f7d44", "#3a6638"]);
+            P.dabs(
+              400,
+              P.box(0, 1, 0, 0.4),
+              ["#2f5a2e", "#4a7a3a", "#6a9a4a", "#245028"],
+              0.015,
+              0.03,
+              1.57,
+              0.3,
+              0.9,
+            );
+            P.dabs(
+              500,
+              P.box(0, 1, 0.4, 1),
+              ["#3f6b3a", "#5a8a4a", "#2f5232", "#6c8f9a"],
+              0.012,
+              0.03,
+              1.57,
+              0.2,
+              0.7,
+            );
+            c.save();
+            c.strokeStyle = "#a7c27a";
+            c.lineWidth = 0.04 * W;
+            c.beginPath();
+            c.moveTo(-0.05 * W, 0.36 * H);
+            c.quadraticCurveTo(0.5 * W, 0.18 * H, 1.05 * W, 0.36 * H);
+            c.stroke();
+            c.strokeStyle = "#7e9e5a";
+            c.lineWidth = 0.015 * W;
+            c.beginPath();
+            c.moveTo(-0.05 * W, 0.3 * H);
+            c.quadraticCurveTo(0.5 * W, 0.12 * H, 1.05 * W, 0.3 * H);
+            c.stroke();
+            for (let i = 0; i < 12; i++) {
+              const x = i / 11,
+                y = 0.3 - 0.12 * Math.sin(x * Math.PI) * 1.1;
+              P.line(x, y, x, y + 0.06, 0.006, "#7e9e5a");
+            }
+            c.restore();
+            P.dabs(
+              260,
+              () => [R(), 0.45 + Math.pow(R(), 0.7) * 0.55],
+              ["#86b56a", "#a6cc86", "#6e9f58"],
+              0.06,
+              0.012,
+              0,
+              0.15,
+              0.9,
+            );
+            for (let i = 0; i < 40; i++)
+              P.dot(
+                R(),
+                0.5 + R() * 0.5,
+                0.006,
+                R() < 0.5 ? "#f2c9d6" : "#fbf6ee",
+              );
+          },
+          wheat() {
+            P.grad(["#5f8fd0", "#9fc0e8"], 0, 0.45);
+            P.dabs(
+              700,
+              P.box(0, 1, 0, 0.45),
+              ["#4f7fc4", "#7ea6dc", "#c9dcf2", "#f2f4f8"],
+              0.05,
+              0.016,
+              (x, y) => Math.sin(x * 12 + y * 20) + 0.3,
+              0.2,
+              0.85,
+            );
+            P.poly((x) => 0.43 + 0.05 * Math.sin(x * 7), "#7a7fb0");
+            P.poly((x) => 0.5 + 0.03 * Math.sin(x * 11), "#5a7a48");
+            P.dabs(
+              200,
+              P.box(0, 1, 0.47, 0.6),
+              ["#4a6a3a", "#6a8a48", "#3a5a30"],
+              0.03,
+              0.025,
+              () => R() * 3,
+              0.5,
+              0.9,
+            );
+            P.poly((x) => 0.58, "#d8b542");
+            P.dabs(
+              900,
+              P.box(0, 1, 0.58, 1),
+              ["#e0be4a", "#c99d2e", "#f0d870", "#b08a2a"],
+              0.03,
+              0.01,
+              (x, y) => -0.8 + Math.sin(x * 8 + y * 10) * 0.5,
+              0.3,
+              0.9,
+            );
+            for (let i = 0; i < 700; i++) {
+              const t = R(),
+                y = 0.68 - t * 0.6,
+                w = 0.07 * Math.sin(t * Math.PI * 0.95 + 0.1);
+              P.dab(
+                0.78 + (R() - 0.5) * w * 2,
+                y,
+                0.02,
+                0.012,
+                1.57 + (R() - 0.5),
+                R() < 0.5 ? "#1e3a22" : "#2e5230",
+                0.95,
+              );
+            }
+          },
+          gold() {
+            P.grad(["#5a8fd8", "#a9c8ec", "#e6eef6"], 0, 0.42);
+            P.dabs(
+              80,
+              P.box(0, 1, 0.04, 0.32),
+              ["#ffffff", "#eef3f8"],
+              0.1,
+              0.05,
+              0,
+              0.2,
+              0.6,
+            );
+            P.poly((x) => 0.42, "#9aa45a");
+            P.dabs(
+              200,
+              P.box(0, 1, 0.42, 0.55),
+              ["#8e9a4a", "#b8b062", "#6e8a4a"],
+              0.06,
+              0.02,
+              0,
+              0.1,
+              0.8,
+            );
+            P.dabs(
+              600,
+              () => {
+                const y = 0.52 + R() * 0.48,
+                  cx = 0.55 + 0.25 * Math.sin(y * 9);
+                return [cx + (R() - 0.5) * (0.05 + y * 0.12), y];
+              },
+              ["#3e6ec8", "#5a8adc", "#2a56a8"],
+              0.04,
+              0.015,
+              0,
+              0.15,
+              0.9,
+            );
+            P.dabs(
+              500,
+              () => {
+                const x = R(),
+                  y = 0.55 + R() * 0.45;
+                return Math.abs(x - (0.55 + 0.25 * Math.sin(y * 9))) <
+                  0.05 + y * 0.07
+                  ? null
+                  : [x, y];
+              },
+              ["#6a8f3a", "#8aa848", "#c2a042", "#e0b84a"],
+              0.03,
+              0.018,
+              -0.4,
+              0.6,
+              0.85,
+            );
+            [
+              [0.08, 0.62, 0.3],
+              [0.2, 0.6, 0.34],
+              [0.3, 0.64, 0.28],
+              [0.4, 0.6, 0.3],
+              [0.15, 0.66, 0.22],
+            ].forEach(([x, y, h]) => {
+              P.line(x, y, x, y - h, 0.008, "#f2efe6");
+              P.dabs(
+                110,
+                P.ell(x, y - h * 0.75, 0.08, 0.13),
+                ["#e3a92b", "#f2c84a", "#c9861e", "#f8dc72"],
+                0.02,
+                0.016,
+                0,
+                1.5,
+                0.9,
+              );
+            });
+          },
+          sokol() {
+            P.grad(["#c6c6bc", "#a9aaa0"], 0, 0.4);
+            P.dabs(
+              400,
+              () => {
+                const x = R(),
+                  y = R() * 0.75;
+                return Math.abs(x - 0.5) < 0.12 - y * 0.08 ? null : [x, y];
+              },
+              ["#1f2d22", "#2b3a2a", "#3a4a32", "#4e5a3a"],
+              0.02,
+              0.03,
+              1.57,
+              0.6,
+              0.95,
+            );
+            c.fillStyle = "#9a8456";
+            c.beginPath();
+            c.moveTo(0.46 * W, 0.45 * H);
+            c.lineTo(0.54 * W, 0.45 * H);
+            c.lineTo(0.95 * W, H);
+            c.lineTo(0.05 * W, H);
+            c.fill();
+            P.dabs(
+              300,
+              () => {
+                const y = 0.45 + R() * 0.55,
+                  hw = 0.04 + (y - 0.45) * 0.82;
+                return [0.5 + (R() - 0.5) * 2 * hw, y];
+              },
+              ["#b39a66", "#8a7448", "#c9b27a"],
+              0.04,
+              0.012,
+              0,
+              0.3,
+              0.8,
+            );
+            P.dabs(
+              500,
+              P.box(0, 1, 0.4, 1),
+              ["#e0861e", "#f0b030", "#c8541a", "#e8c04a"],
+              0.008,
+              0.008,
+              0,
+              3,
+              0.9,
+            );
+            P.line(0.5, 0.66, 0.5, 0.56, 0.03, "#1a1a1e");
+            P.dot(0.5, 0.545, 0.012, "#3a2e28");
+            P.line(0.48, 0.66, 0.52, 0.66, 0.04, "#222");
+          },
+          sunrise() {
+            P.grad(["#8aa0ae", "#a3b3ba", "#7d93a2"]);
+            P.dabs(
+              600,
+              P.box(0, 1, 0, 1),
+              ["#7590a2", "#91a8b6", "#6a8496", "#b3a6a0"],
+              0.08,
+              0.02,
+              0,
+              0.12,
+              0.6,
+            );
+            for (let i = 0; i < 8; i++) {
+              const x = 0.05 + R() * 0.4;
+              P.line(x, 0.42, x, 0.12 + R() * 0.15, 0.006, "#55707f", 0.5);
+            }
+            P.dot(0.6, 0.36, 0.04, "#f2621e");
+            P.dot(0.6, 0.36, 0.028, "#ff7a2e");
+            for (let i = 0; i < 14; i++)
+              P.dab(
+                0.6 + (R() - 0.5) * 0.06,
+                0.46 + i * 0.035,
+                0.06 - i * 0.002,
+                0.012,
+                0,
+                "#f26a24",
+                0.85,
+              );
+            [
+              [0.35, 0.66, 0.11],
+              [0.52, 0.78, 0.08],
+              [0.2, 0.55, 0.06],
+            ].forEach(([x, y, s]) => {
+              P.dab(x, y, s, 0.02, 0, "#26323c", 0.95);
+              P.line(x, y, x, y - s * 0.5, 0.012, "#26323c");
+            });
+            P.dabs(
+              60,
+              P.box(0.6, 1, 0.48, 0.6),
+              ["#506a7a", "#3e5462"],
+              0.08,
+              0.01,
+              0,
+              0.1,
+              0.6,
+            );
+          },
+          medeu() {
+            P.grad(["#5c90d4", "#a6c6ea", "#dce9f4"], 0, 0.45);
+            P.poly(
+              (x) =>
+                0.22 +
+                0.12 * Math.abs(Math.sin(x * 4.5 + 0.4)) +
+                0.03 * Math.sin(x * 21),
+              "#7a8fb0",
+            );
+            P.dabs(
+              220,
+              P.under(
+                (x) =>
+                  0.22 +
+                  0.12 * Math.abs(Math.sin(x * 4.5 + 0.4)) +
+                  0.03 * Math.sin(x * 21),
+                0.34,
+              ),
+              ["#ffffff", "#e8eef6", "#c9d6ea"],
+              0.03,
+              0.015,
+              0.6,
+              0.5,
+              0.9,
+            );
+            P.poly((x) => 0.42 + 0.06 * Math.sin(x * 5 + 1), "#3f5f4a");
+            for (let i = 0; i < 40; i++) {
+              const x = R();
+              P.spruce(
+                x,
+                0.5 + 0.06 * Math.sin(x * 5 + 1) + R() * 0.08,
+                0.08 + R() * 0.06,
+                R() < 0.5 ? "#1f3a2a" : "#2a4a34",
+              );
+            }
+            P.poly((x) => 0.62, "#eef2f6");
+            P.dabs(
+              200,
+              P.box(0, 1, 0.62, 1),
+              ["#ffffff", "#e2e9f2", "#d0dcea"],
+              0.06,
+              0.02,
+              0,
+              0.1,
+              0.8,
+            );
+            c.fillStyle = "#bcd6ee";
+            c.beginPath();
+            c.ellipse(0.5 * W, 0.8 * H, 0.46 * W, 0.11 * H, 0, 0, 6.283);
+            c.fill();
+            c.strokeStyle = "#8aa6c8";
+            c.lineWidth = 2 * sc;
+            c.stroke();
+            for (let i = 0; i < 34; i++) {
+              const a = R() * 6.283,
+                d = Math.sqrt(R()),
+                x = 0.5 + Math.cos(a) * 0.42 * d,
+                y = 0.8 + Math.sin(a) * 0.09 * d;
+              P.line(
+                x,
+                y,
+                x,
+                y - 0.025,
+                0.008,
+                ["#c2362b", "#2a3d9e", "#e2a020", "#1a1a1a"][i % 4],
+              );
+              P.dot(x, y - 0.03, 0.004, "#2a2020");
+            }
+            P.dabs(
+              40,
+              P.box(0, 1, 0.63, 0.67),
+              ["#c2362b", "#2a3d9e", "#e2a020"],
+              0.004,
+              0.006,
+              0,
+              1,
+              0.9,
+            );
+          },
+        };
+        S[ART[idx].s]();
+        // canvas texture
+        c.globalAlpha = 0.06;
+        for (let i = 0; i < (W * H) / 60; i++) {
+          c.fillStyle = R() < 0.5 ? "#000" : "#fff";
+          c.fillRect(R() * W, R() * H, 1, 1);
+        }
+        c.globalAlpha = 1;
+      }
+
+      /* ---------- calendar page ---------- */
+      function pageHTML(m) {
+        const L = lang,
+          first = new Date(YEAR, m, 1),
+          dim = new Date(YEAR, m + 1, 0).getDate(),
+          off = (first.getDay() + 6) % 7;
+        let d = WD[L].map(
+          (w, i) => `<span class="wd${i > 4 ? " we" : ""}">${w}</span>`,
+        ).join("");
+        for (let i = 0; i < off; i++) d += "<span></span>";
+        for (let k = 1; k <= dim; k++) {
+          const wd = (off + k - 1) % 7;
+          const h = HOL[m + "-" + k];
+          d += `<span class="${h ? "hol" : wd > 4 ? "we" : ""}">${k}</span>`;
+        }
+        const a = ART[m];
+        return `<div class="art"><canvas></canvas><div class="cap"><b>${a.t[L]}</b>${a.a[L]}, ${a.y}</div></div>
+   <div class="grid-side"><div class="mhead"><span class="mname">${MONTHS[L][m]}</span><span class="myear num">${YEAR}</span></div>
+   <div class="days">${d}</div><div class="mini-foot">TEMPUS · ${String(m + 1).padStart(2, "0")}/12</div></div>`;
+      }
+      function render(el, m) {
+        el.innerHTML = pageHTML(m);
+        paint(el.querySelector("canvas"), m);
+      }
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function flip(el, m, dir = 1) {
+        if (reduce || !el.animate) {
+          render(el, m);
+          return;
+        }
+        const out = el.animate(
+          [
+            { transform: "rotateX(0)", opacity: 1 },
+            { transform: `rotateX(${dir > 0 ? -92 : 92}deg)`, opacity: 0.4 },
+          ],
+          { duration: 280, easing: "cubic-bezier(.5,0,.8,.3)" },
+        );
+        out.onfinish = () => {
+          render(el, m);
+          el.animate(
+            [
+              { transform: `rotateX(${dir > 0 ? 70 : -70}deg)`, opacity: 0.5 },
+              { transform: "rotateX(-6deg)", opacity: 1, offset: 0.75 },
+              { transform: "rotateX(0)", opacity: 1 },
+            ],
+            { duration: 520, easing: "cubic-bezier(.2,.7,.3,1)" },
+          );
+        };
+      }
+
+      /* hero: auto-flipping */
+      const heroPage = document.getElementById("heroPage");
+      let heroM = new Date().getMonth();
+      render(heroPage, heroM);
+      let heroTimer = setInterval(() => {
+        heroM = (heroM + 1) % 12;
+        flip(heroPage, heroM);
+      }, 3600);
+      const heroStage = document.getElementById("heroStage"),
+        heroDesk = document.getElementById("heroDesk");
+      if (!reduce)
+        heroStage.addEventListener("pointermove", (e) => {
+          const r = heroStage.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5,
+            y = (e.clientY - r.top) / r.height - 0.5;
+          heroDesk.style.setProperty("--ry", x * 24 + "deg");
+          heroDesk.style.setProperty("--rx", 8 - y * 14 + "deg");
+        });
+      heroStage.addEventListener("pointerleave", () => {
+        heroDesk.style.setProperty("--ry", "-10deg");
+        heroDesk.style.setProperty("--rx", "8deg");
+      });
+
+      /* prototype */
+      const protoPage = document.getElementById("protoPage"),
+        strip = document.getElementById("strip");
+      let cur = 0;
+      ART.forEach((a, i) => {
+        const b = document.createElement("button");
+        b.id = "thumb" + i;
+        b.innerHTML = "<canvas></canvas>";
+        b.onclick = () => go(i);
+        strip.appendChild(b);
+      });
+      function story() {
+        const a = ART[cur];
+        const set = (id, t) => {
+          const e = document.getElementById(id);
+          e.textContent = t;
+          e.classList.remove("swap");
+          void e.offsetWidth;
+          e.classList.add("swap");
+        };
+        set("sMonth", MONTHS[lang][cur] + " " + YEAR);
+        set("sArtist", a.a[lang] + " · " + a.y);
+        set("sTitle", "«" + a.t[lang] + "»");
+        set("sNote", a.n[lang]);
+        document.getElementById("count").textContent = cur + 1 + " / 12";
+        [...strip.children].forEach((b, i) => {
+          b.setAttribute("aria-current", i === cur);
+          b.setAttribute("aria-label", MONTHS[lang][i]);
+        });
+      }
+      function go(i, dir) {
+        i = (i + 12) % 12;
+        if (i === cur && dir === undefined) return;
+        const d = dir ?? (i > cur ? 1 : -1);
+        cur = i;
+        flip(protoPage, cur, d);
+        story();
+      }
+      document.getElementById("prev").onclick = () => go(cur - 1, -1);
+      document.getElementById("next").onclick = () => go(cur + 1, 1);
+      document.addEventListener("keydown", (e) => {
+        if (e.target.closest("input")) return;
+        const r = document.getElementById("proto").getBoundingClientRect();
+        if (r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.3) {
+          if (e.key === "ArrowRight") go(cur + 1, 1);
+          if (e.key === "ArrowLeft") go(cur - 1, -1);
+        }
+      });
+      let sx = null;
+      protoPage.addEventListener("pointerdown", (e) => (sx = e.clientX));
+      protoPage.addEventListener("pointerup", (e) => {
+        if (sx !== null && Math.abs(e.clientX - sx) > 40)
+          go(cur + (e.clientX < sx ? 1 : -1), e.clientX < sx ? 1 : -1);
+        sx = null;
+      });
+      render(protoPage, 0);
+
+      /* gallery */
+      const gal = document.getElementById("gal");
+      ART.forEach((a, i) => {
+        const b = document.createElement("button");
+        b.className = "card reveal";
+        b.id = "card" + i;
+        b.innerHTML = `<div class="frame"><canvas></canvas></div><span class="m"></span><span class="t"></span><span class="a"></span>`;
+        b.onclick = () => {
+          document
+            .getElementById("proto")
+            .scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+          setTimeout(() => go(i), reduce ? 0 : 500);
+        };
+        gal.appendChild(b);
+      });
+      function galText() {
+        ART.forEach((a, i) => {
+          const b = gal.children[i];
+          b.querySelector(".m").textContent = MONTHS[lang][i];
+          b.querySelector(".t").textContent = a.t[lang];
+          b.querySelector(".a").textContent = a.a[lang] + ", " + a.y;
+        });
+      }
+
+      /* sales chart */
+      const plot = document.getElementById("plot");
+      const MAX = 500;
+      function chart() {
+        plot.innerHTML = SALES.map(
+          (v, i) =>
+            `<div class="col"><div class="b${v >= 260 ? " peak" : ""}" style="height:${(v / MAX) * 100}%;animation-delay:${i * 60}ms"><span class="v num">${v}</span></div><span class="x">${SHORT[lang][i]}</span></div>`,
+        ).join("");
+      }
+      chart();
+
+      /* calculator */
+      const fmt = (n) =>
+        Math.round(n).toLocaleString("ru-RU").replace(/ /g, " ") + " ₸";
+      const units = document.getElementById("units");
+      function calc() {
+        const n = +units.value;
+        document.getElementById("unitsOut").textContent = n
+          .toLocaleString("ru-RU")
+          .replace(/ /g, " ");
+        document.getElementById("rRev").textContent = fmt(n * 3500);
+        document.getElementById("rVar").textContent = fmt(n * 2100);
+        const p = n * 1400 - 450000;
+        document.getElementById("rProf").textContent =
+          (p < 0 ? "− " : "") + fmt(Math.abs(p));
+        document.getElementById("rProfBox").className =
+          p < 0 ? "neg" : "profit";
+      }
+      units.addEventListener("input", calc);
+      calc();
+
+      /* order form */
+      document.getElementById("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const ok = document.getElementById("ok");
+        ok.hidden = false;
+        ok.classList.remove("swap");
+        void ok.offsetWidth;
+        ok.classList.add("swap");
+      });
+
+      /* paint all thumbnails */
+      function paintAll() {
+        [...strip.children].forEach((b, i) =>
+          paint(b.querySelector("canvas"), i),
+        );
+        [...gal.children].forEach((b, i) =>
+          paint(b.querySelector("canvas"), i),
+        );
+        paint(heroPage.querySelector("canvas"), heroM);
+        paint(protoPage.querySelector("canvas"), cur);
+      }
+      paintAll();
+      let rt;
+      addEventListener("resize", () => {
+        clearTimeout(rt);
+        rt = setTimeout(paintAll, 200);
+      });
+      if (document.fonts) document.fonts.ready.then(paintAll);
+
+      /* language */
+      function setLang(l, anim) {
+        lang = l;
+        try {
+          localStorage.setItem("aysuret-lang", l);
+        } catch (e) {}
+        document.documentElement.lang = l === "kz" ? "kk" : "ru";
+        const sw = document.getElementById("lang");
+        sw.dataset.l = l;
+        document
+          .getElementById("l-ru")
+          .setAttribute("aria-pressed", l === "ru");
+        document
+          .getElementById("l-kz")
+          .setAttribute("aria-pressed", l === "kz");
+        document.querySelectorAll("[data-i]").forEach((el) => {
+          const v = T[l][el.dataset.i] ?? T.ru[el.dataset.i];
+          if (v === undefined) return;
+          if (/<[a-z]/i.test(v)) el.innerHTML = v;
+          else el.textContent = v;
+          if (anim) {
+            el.classList.remove("swap");
+            void el.offsetWidth;
+            el.classList.add("swap");
+          }
+        });
+        document
+          .querySelectorAll("[data-ph]")
+          .forEach(
+            (el) =>
+              (el.placeholder = T[l][el.dataset.ph] ?? T.ru[el.dataset.ph]),
+          );
+        render(heroPage, heroM);
+        const keep = cur;
+        protoPage.innerHTML = "";
+        render(protoPage, keep);
+        if (anim) {
+          [heroPage, protoPage].forEach(
+            (p) =>
+              p.animate &&
+              !reduce &&
+              p.animate(
+                [
+                  { opacity: 0.3, transform: "translateY(6px)" },
+                  { opacity: 1, transform: "none" },
+                ],
+                { duration: 450, easing: "ease-out" },
+              ),
+          );
+        }
+        story();
+        galText();
+        chart();
+      }
+      document.querySelectorAll(".lang button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            if (b.dataset.l !== lang) setLang(b.dataset.l, true);
+          }),
+      );
+      setLang(lang, false);
+
+      /* reveal on scroll: only elements below the first screen start hidden */
+      if ("IntersectionObserver" in window && !reduce) {
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                const el = e.target;
+                el.classList.remove("pre");
+                io.unobserve(el);
+                const st = el.querySelector("#stack");
+                if (st) st.classList.add("grow");
+                const pl = el.querySelector("#plot");
+                if (pl) {
+                  pl.classList.remove("grow");
+                  void pl.offsetWidth;
+                  pl.classList.add("grow");
+                }
+              }
+            }),
+          { threshold: 0.12 },
+        );
+        let k = 0;
+        document.querySelectorAll(".reveal").forEach((el) => {
+          if (el.getBoundingClientRect().top > innerHeight) {
+            el.classList.add("pre");
+            el.style.transitionDelay = (k++ % 4) * 90 + "ms";
+            io.observe(el);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
